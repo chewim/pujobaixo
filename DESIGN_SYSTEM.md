@@ -158,8 +158,9 @@ Siete tamaños. Antes había doce (11, 12.5, 13, 13.5, 14, 14.5, 15, 17, 18, 19,
 | Primario | `#5B4CFB` | `#fff` / 800 | ninguno | `14px` | `50px` | Acción principal de un formulario (Iniciar sessió, Publicar, Desar...) |
 | Primario compacto | `#5B4CFB` | `#fff` / 700 | ninguno | `14px` | `min-height:44px` (`padding:0 24px`) | CTAs de estado vacío (Publicar en «Els meus») |
 | Tonal (`.pj-btn-tonal`) | `#EEEBFF` (hover `#E2DDFF`, active `#D7D0FF`) | `#5B4CFB` / 700 (hover `#4A3DE8`, active `#4338D6`) | ninguno | `14px` | `min-height:44px` | Acción disponible pero no protagonista: «Publicar» en la cabecera de Viatges, donde el CTA es WhatsApp |
-| Secundario/outline | `#fff` | `#14151A` / 700 | `1.5px solid #ECEDF2` | `14px` | `44px` | Acción neutra ("Editar", "Cancel·lar") |
-| Peligro | `#FDEBEA` | `#C22A24` / 700 | `1.5px solid #FBD8D6` | `14px` | `44px` | Acción destructiva ("Eliminar", "Sí, eliminar") |
+| Secundario/outline (`.pj-btn-secondary`) | `#fff` | `#14151A` / 700 | `1.5px solid #ECEDF2` | `14px` | `44px` | Acción neutra ("Editar", "Cancel·lar") |
+| Peligro (`.pj-btn-danger`) | `#FDEBEA` | `#C22A24` / 700 | `1.5px solid #FBD8D6` | `14px` | `44px` | Acción destructiva que aún se puede pensar ("Eliminar", "Bloquejar") |
+| Peligro sólido (`.pj-btn-danger--solid`) | `#C22A24` | `#fff` / 700 | ninguno | `14px` | `44px` | Último paso de una confirmación destructiva ("Sí, eliminar") |
 | Texto/link | transparente | `#5B4CFB` / 700 | ninguno | — | auto | Enlace de acción secundaria ("Registra't", "Has oblidat la contrasenya?") |
 | WhatsApp CTA | `#25D366` | `#14151A` / 700 | ninguno | `14px` | `44px` | Único botón con estados hover/active/focus explícitos; texto negro (no blanco) sobre el verde original |
 | Tab/segmento | tinte morado si activo / transparente si no | `#5B4CFB` si activo / `#727681` si no | ninguno | `14px` | `44px` | Selectores tipo "Ofereixo/Necessito" |
@@ -170,6 +171,18 @@ Siete tamaños. Antes había doce (11, 12.5, 13, 13.5, 14, 14.5, 15, 17, 18, 19,
 
 Todos los botones: `min-height:44px` (objetivo táctil accesible), `cursor:pointer`, `font-family:inherit`.
 
+### Botón secundario y de peligro (`.pj-btn-secondary`, `.pj-btn-danger`)
+
+La clase pone color, borde, radio, `min-height:44px` y tipografía. **El padding y la anchura van en cada uso**: `0 16px` junto a otro botón en una tarjeta, `0 24px` suelto, o `flex:1` en una pareja de confirmación. Peligro sólido se escribe `class="pj-btn-danger pj-btn-danger--solid"`.
+
+| Clase | Hover | Foco |
+|---|---|---|
+| `.pj-btn-secondary` | fondo `--pj-bg` | `outline:2px solid --pj-focus`, `outline-offset:2px` |
+| `.pj-btn-danger` | borde `--pj-error` (el fondo no cambia: oscurecerlo bajaba el texto de AA) | igual |
+| `.pj-btn-danger--solid` | fondo `--pj-error` mezclado con un 15 % de `--pj-text` (`color-mix`) | igual |
+
+El hover solo se aplica con puntero (`@media (hover:hover)`), para que no quede pegado al tocar, y nunca a un botón `disabled`. No tienen estado active propio.
+
 ### Cards
 
 - **Card de contenido en lista** (trip, booking): `background:#fff; border-radius:24px; padding:16px; margin-bottom:16px`.
@@ -179,12 +192,14 @@ Todos los botones: `min-height:44px` (objetivo táctil accesible), `cursor:point
 
 ### Inputs
 
-Receta única para todos los inputs de texto/número/fecha/hora/email/password:
-```
-height:48px; border-radius:14px; border:1.5px solid #ECEDF2;
-padding:0 16px; font-size:15px; font-family:inherit;
-```
-Sin excepciones — **si un input nuevo no sigue exactamente esto, rompe la consistencia** (ver el bug de fecha/hora que corregimos, que tenía iconos y padding distintos).
+Todos los campos de la app (texto, número, fecha, hora, teléfono y `textarea`) usan `.pj-input`: alto 48px, radio 14, borde 1.5px `--pj-border`, `padding:0 16px`, 15px. **Un campo nuevo lleva la clase, no estilos inline** (la landing usa `.lp-field`, §Landing).
+
+En el propio campo solo va lo que es de ese caso:
+- anchura (`width:100%` o `flex:1; min-width:0`) y márgenes;
+- fecha y hora: `padding:0 40px 0 16px` (sitio para el icono) y `color:var(--pj-text)`;
+- `textarea`: la clase le quita el alto fijo; `min-height` y `padding` van inline.
+
+Estados: hover con borde `--pj-text-disabled` (solo con puntero); foco con borde `--pj-primary` y `outline:2px solid --pj-focus` sin separación. El borde morado es el que da contraste suficiente; el halo solo no llega a 3:1.
 
 ### Botón primario con icono (`.pj-btn-primary`)
 
@@ -340,8 +355,8 @@ Pantalla de acceso sin sesión (`view: 'auth'` y `'reset'`). Tiene **su propio s
 
 ## 5. Patrones de interacción
 
-- **Hover**: solo definido explícitamente en el botón de WhatsApp (`style-hover`). El resto de botones no tienen estado hover propio — es una inconsistencia real del sistema actual, no algo a copiar sin pensar.
-- **Active/focus**: mismo caso — solo el CTA de WhatsApp define `style-active`/`style-focus` (con outline visible, buena práctica de accesibilidad que no se repite en el resto).
+- **Hover**: definido en las clases compartidas (`.pj-input`, `.pj-btn-*`, segmentados, enlaces) y en el CTA de WhatsApp (`style-hover`). Los botones que siguen con estilos inline, como el primario de 50px de Publicar o Desar, todavía no tienen.
+- **Active/focus**: las clases compartidas marcan el foco con `outline:2px solid --pj-focus`. Active solo existe en `.pj-btn-primary`, `.pj-btn-tonal` y WhatsApp. Los botones inline restantes usan el foco por defecto del navegador.
 - **Disabled**: no hay un estilo visual de "deshabilitado" (el botón no se atenúa). En su lugar, el patrón es **cambiar el texto del botón** mientras carga (`disabled="{{ xBusy }}"` + `<sc-if value="{{ xBusy }}">Un moment…</sc-if>`). Es el patrón a seguir: comunica el estado por texto, no por opacidad.
 - **Loading de pantalla completa**: spinner circular vía clase `.pj-spin` (borde con `border-top-color` de marca, animación de rotación) + texto "Comprovant l'enllaç…" — usado en pantallas de callback/reset.
 - **Loading de listas**: texto simple centrado "Carregant…", sin spinner.
@@ -376,7 +391,7 @@ Pantalla de acceso sin sesión (`view: 'auth'` y `'reset'`). Tiene **su propio s
 1. Envuélvela en `<sc-if value="{{ isXView }}">` dentro de `.pj-main`, igual que el resto.
 2. Título de pantalla: `<h1>` 24px/800 con `margin:0 0 24px`.
 3. Contenido en una o varias cards blancas (`border-radius:24px`), separadas por `margin-bottom:16px` si son una lista.
-4. Cualquier formulario: inputs con la receta única de la sección 4, labels 15px/700 gris encima de cada campo.
+4. Cualquier formulario: campos con `.pj-input`, labels 15px/700 gris encima de cada campo.
 5. Acción principal: botón pill morado 50px de alto, ancho completo si es la única acción del formulario.
 6. Estados de carga/error: reutiliza `_showToast`, el banner inline de error, y `_friendlyDbError`/`_authErrorMessage` — no inventes un mensaje nuevo desde cero.
 7. Compruébala en dos anchos: <900px (bottom nav, 16px de margen) y ≥900px (sidebar, card con más padding).

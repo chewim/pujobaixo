@@ -253,6 +253,22 @@
     .pj-btn-tonal:active { background:#D7D0FF; color:var(--pj-primary-active); transform:scale(0.98); }
     .pj-btn-tonal:focus-visible { outline:2px solid var(--pj-focus); outline-offset:2px; }
     .pj-btn-tonal svg { flex-shrink:0; }
+
+    /* Camps i botons compartits de l'app (DESIGN_SYSTEM.md §4). El padding i l'amplada dels botons van a cada ús. */
+    .pj-input { height:48px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); padding:0 16px; font-size:var(--pj-fs-body); font-family:inherit; }
+    textarea.pj-input { height:auto; resize:vertical; }
+    .pj-input:focus { border-color:var(--pj-primary); outline:2px solid var(--pj-focus); outline-offset:0; }
+    .pj-btn-secondary, .pj-btn-danger { min-height:44px; border-radius:var(--pj-radius-control); font-weight:700; font-size:var(--pj-fs-control); font-family:inherit; cursor:pointer; }
+    .pj-btn-secondary { border:1.5px solid var(--pj-border); background:var(--pj-white); color:var(--pj-text); }
+    .pj-btn-danger { border:1.5px solid var(--pj-error-border); background:var(--pj-error-bg); color:var(--pj-error); }
+    .pj-btn-danger--solid { border:none; background:var(--pj-error); color:var(--pj-white); }
+    .pj-btn-secondary:focus-visible, .pj-btn-danger:focus-visible { outline:2px solid var(--pj-focus); outline-offset:2px; }
+    @media (hover:hover) {
+      .pj-input:hover:not(:focus) { border-color:var(--pj-text-disabled); }
+      .pj-btn-secondary:hover:not(:disabled) { background:var(--pj-bg); }
+      .pj-btn-danger:hover:not(:disabled) { border-color:var(--pj-error); }
+      .pj-btn-danger--solid:hover:not(:disabled) { background:color-mix(in srgb, var(--pj-error) 85%, var(--pj-text)); }
+    }
     .pj-poster-btn { display:flex; align-items:center; gap:16px; min-width:0; min-height:44px; margin:-4px -8px; padding:4px 8px; border:none; border-radius:var(--pj-radius-control); background:none; font-family:inherit; text-align:left; cursor:pointer; transition:background 150ms ease; }
     .pj-poster-btn:hover { background:var(--pj-bg); }
     .pj-poster-btn:focus-visible { outline:2px solid var(--pj-focus); outline-offset:2px; }
@@ -1422,8 +1438,8 @@
 
         <div id="post-route-label" style="font-size:var(--pj-fs-body); font-weight:700; color:var(--pj-text-2); margin-bottom: 8px;">Ruta</div>
         <div role="group" aria-labelledby="post-route-label" style="display:flex; gap: 8px; margin-bottom: 16px;">
-          <input value="{{ postForm.origin }}" onChange="{{ setPostOrigin }}" placeholder="Origen" aria-label="Origen" style="flex:1; min-width:0; height:48px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); padding: 0 16px; font-size:var(--pj-fs-body); font-family:inherit;"/>
-          <input value="{{ postForm.destination }}" onChange="{{ setPostDestination }}" placeholder="Destinació" aria-label="Destinació" style="flex:1; min-width:0; height:48px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); padding: 0 16px; font-size:var(--pj-fs-body); font-family:inherit;"/>
+          <input class="pj-input" value="{{ postForm.origin }}" onChange="{{ setPostOrigin }}" placeholder="Origen" aria-label="Origen" style="flex:1; min-width:0;"/>
+          <input class="pj-input" value="{{ postForm.destination }}" onChange="{{ setPostDestination }}" placeholder="Destinació" aria-label="Destinació" style="flex:1; min-width:0;"/>
         </div>
 
         <button onClick="{{ togglePostRoutePresets }}" aria-expanded="{{ postShowRoutePresets }}" class="pj-post-section" style="width:100%; display:flex; align-items:center; justify-content:space-between; height:44px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); background:var(--pj-white); color:var(--pj-text-2); font-weight:700; font-size:var(--pj-fs-meta); cursor:pointer; font-family:inherit; padding: 0 16px;">
@@ -1441,11 +1457,11 @@
         <div id="post-datetime-label" style="font-size:var(--pj-fs-body); font-weight:700; color:var(--pj-text-2); margin-bottom: 8px;">{{ postDateLabel }}</div>
         <div role="group" aria-labelledby="post-datetime-label" class="pj-post-section" style="display:flex; gap: 8px;">
           <div style="position:relative; flex:1; min-width:0;">
-            <input type="date" min="{{ departDateMin }}" value="{{ departDateVal }}" onChange="{{ setPostDepartDate }}" aria-label="Data" style="width:100%; height:48px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); padding: 0 40px 0 16px; font-size:var(--pj-fs-body); font-family:inherit; color:var(--pj-text);"/>
+            <input class="pj-input" type="date" min="{{ departDateMin }}" value="{{ departDateVal }}" onChange="{{ setPostDepartDate }}" aria-label="Data" style="width:100%; padding:0 40px 0 16px; color:var(--pj-text);"/>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6F7B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; right:16px; top:50%; transform:translateY(-50%); pointer-events:none;"><rect x="3" y="5" width="18" height="16" rx="3"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="3" x2="8" y2="7"></line><line x1="16" y1="3" x2="16" y2="7"></line></svg>
           </div>
           <div style="position:relative; flex:1; min-width:0;">
-            <input type="time" value="{{ departTimeVal }}" onChange="{{ setPostDepartTime }}" aria-label="Hora" style="width:100%; height:48px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); padding: 0 40px 0 16px; font-size:var(--pj-fs-body); font-family:inherit; color:var(--pj-text);"/>
+            <input class="pj-input" type="time" value="{{ departTimeVal }}" onChange="{{ setPostDepartTime }}" aria-label="Hora" style="width:100%; padding:0 40px 0 16px; color:var(--pj-text);"/>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6F7B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; right:16px; top:50%; transform:translateY(-50%); pointer-events:none;"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
           </div>
         </div>
@@ -1456,14 +1472,14 @@
               <sc-if value="{{ isPostOffer }}">Places disponibles</sc-if>
               <sc-if value="{{ isPostRequest }}">Nombre de persones</sc-if>
             </label>
-            <input id="post-seats" type="number" min="1" max="8" value="{{ postForm.availableSeats }}" onChange="{{ setPostSeats }}" style="width:100%; height:48px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); padding: 0 16px; font-size:var(--pj-fs-body); font-family:inherit;"/>
+            <input class="pj-input" id="post-seats" type="number" min="1" max="8" value="{{ postForm.availableSeats }}" onChange="{{ setPostSeats }}" style="width:100%;"/>
           </div>
           <div style="flex:1;">
             <label for="post-price" style="font-size:var(--pj-fs-body); font-weight:700; color:var(--pj-text-2); display:block; margin-bottom: 8px;">
               <sc-if value="{{ isPostOffer }}">Preu per plaça (€)</sc-if>
               <sc-if value="{{ isPostRequest }}">Pressupost (€)</sc-if>
             </label>
-            <input id="post-price" type="text" inputmode="decimal" autocomplete="off" value="{{ postForm.pricePerSeat }}" onChange="{{ setPostPrice }}" placeholder="{{ postPricePlaceholder }}" style="width:100%; height:48px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); padding: 0 16px; font-size:var(--pj-fs-body); font-family:inherit;"/>
+            <input class="pj-input" id="post-price" type="text" inputmode="decimal" autocomplete="off" value="{{ postForm.pricePerSeat }}" onChange="{{ setPostPrice }}" placeholder="{{ postPricePlaceholder }}" style="width:100%;"/>
           </div>
         </div>
 
@@ -1471,7 +1487,7 @@
           <sc-if value="{{ isPostOffer }}">Notes de recollida (opcional)</sc-if>
           <sc-if value="{{ isPostRequest }}">Observacions (opcional)</sc-if>
         </label>
-        <textarea id="post-notes" value="{{ postForm.pickupNotes }}" onChange="{{ setPostNotes }}" placeholder="Ex: Sortida des de l'estació de bus" class="pj-post-section" style="width:100%; min-height:80px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); padding: 16px 16px; font-size:var(--pj-fs-body); font-family:inherit; resize:vertical;"></textarea>
+        <textarea id="post-notes" value="{{ postForm.pickupNotes }}" onChange="{{ setPostNotes }}" placeholder="Ex: Sortida des de l'estació de bus" class="pj-input pj-post-section" style="width:100%; min-height:80px; padding:16px 16px; resize:vertical;"></textarea>
 
         <sc-if value="{{ isPostCreate }}">
           <div class="pj-benefit pj-post-section">
@@ -1488,7 +1504,7 @@
                 <div>
                   <label for="post-return-time" style="font-size:var(--pj-fs-meta); font-weight:700; color:var(--pj-text-2); display:block; margin-bottom: 8px;">Hora de tornada</label>
                   <div style="position:relative;">
-                    <input id="post-return-time" type="time" value="{{ postForm.returnTime }}" onChange="{{ setPostReturnTime }}" style="width:100%; height:48px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); padding: 0 40px 0 16px; font-size:var(--pj-fs-body); font-family:inherit; color:var(--pj-text);"/>
+                    <input class="pj-input" id="post-return-time" type="time" value="{{ postForm.returnTime }}" onChange="{{ setPostReturnTime }}" style="width:100%; padding:0 40px 0 16px; color:var(--pj-text);"/>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6F7B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; right:16px; top:50%; transform:translateY(-50%); pointer-events:none;"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
                   </div>
                 </div>
@@ -1656,8 +1672,8 @@
                   <div></div>
                 </sc-if>
                 <div style="display:flex; gap: 8px;">
-                  <sc-if value="{{ trip.canEdit }}" hint-placeholder-val="{{ true }}"><button onClick="{{ trip.editHandler }}" style="min-height:44px; border:1.5px solid var(--pj-border); background:var(--pj-white); color:var(--pj-text); font-weight:700; font-size:var(--pj-fs-control); border-radius:var(--pj-radius-control); cursor:pointer; font-family:inherit; padding: 0 16px;">Editar</button></sc-if>
-                  <button onClick="{{ trip.askDeleteHandler }}" style="min-height:44px; border:1.5px solid var(--pj-error-border); background:var(--pj-error-bg); color:var(--pj-error); font-weight:700; font-size:var(--pj-fs-control); border-radius:var(--pj-radius-control); cursor:pointer; font-family:inherit; padding: 0 16px;">Eliminar</button>
+                  <sc-if value="{{ trip.canEdit }}" hint-placeholder-val="{{ true }}"><button class="pj-btn-secondary" onClick="{{ trip.editHandler }}" style="padding:0 16px;">Editar</button></sc-if>
+                  <button class="pj-btn-danger" onClick="{{ trip.askDeleteHandler }}" style="padding:0 16px;">Eliminar</button>
                 </div>
               </div>
             </sc-if>
@@ -1665,8 +1681,8 @@
               <div style="display:flex; flex-direction:column; gap: 8px;">
                 <div style="font-size:var(--pj-fs-meta); color:var(--pj-error); font-weight:600; text-align:center;">{{ trip.deleteQuestion }}</div>
                 <div style="display:flex; gap: 8px;">
-                  <button onClick="{{ trip.cancelDeleteHandler }}" style="flex:1; min-height:44px; border:1.5px solid var(--pj-border); background:var(--pj-white); color:var(--pj-text); font-weight:700; font-size:var(--pj-fs-control); border-radius:var(--pj-radius-control); cursor:pointer; font-family:inherit;">Cancel·lar</button>
-                  <button onClick="{{ trip.confirmDeleteHandler }}" style="flex:1; min-height:44px; border:none; background:var(--pj-error); color:var(--pj-white); font-weight:700; font-size:var(--pj-fs-control); border-radius:var(--pj-radius-control); cursor:pointer; font-family:inherit;">Sí, eliminar</button>
+                  <button class="pj-btn-secondary" onClick="{{ trip.cancelDeleteHandler }}" style="flex:1;">Cancel·lar</button>
+                  <button class="pj-btn-danger pj-btn-danger--solid" onClick="{{ trip.confirmDeleteHandler }}" style="flex:1;">Sí, eliminar</button>
                 </div>
               </div>
             </sc-if>
@@ -1742,8 +1758,8 @@
                   <div></div>
                 </sc-if>
                 <div style="display:flex; gap: 8px;">
-                  <sc-if value="{{ trip.canEdit }}" hint-placeholder-val="{{ true }}"><button onClick="{{ trip.editHandler }}" style="min-height:44px; border:1.5px solid var(--pj-border); background:var(--pj-white); color:var(--pj-text); font-weight:700; font-size:var(--pj-fs-control); border-radius:var(--pj-radius-control); cursor:pointer; font-family:inherit; padding: 0 16px;">Editar</button></sc-if>
-                  <button onClick="{{ trip.askDeleteHandler }}" style="min-height:44px; border:1.5px solid var(--pj-error-border); background:var(--pj-error-bg); color:var(--pj-error); font-weight:700; font-size:var(--pj-fs-control); border-radius:var(--pj-radius-control); cursor:pointer; font-family:inherit; padding: 0 16px;">Eliminar</button>
+                  <sc-if value="{{ trip.canEdit }}" hint-placeholder-val="{{ true }}"><button class="pj-btn-secondary" onClick="{{ trip.editHandler }}" style="padding:0 16px;">Editar</button></sc-if>
+                  <button class="pj-btn-danger" onClick="{{ trip.askDeleteHandler }}" style="padding:0 16px;">Eliminar</button>
                 </div>
               </div>
             </sc-if>
@@ -1751,8 +1767,8 @@
               <div style="display:flex; flex-direction:column; gap: 8px;">
                 <div style="font-size:var(--pj-fs-meta); color:var(--pj-error); font-weight:600; text-align:center;">{{ trip.deleteQuestion }}</div>
                 <div style="display:flex; gap: 8px;">
-                  <button onClick="{{ trip.cancelDeleteHandler }}" style="flex:1; min-height:44px; border:1.5px solid var(--pj-border); background:var(--pj-white); color:var(--pj-text); font-weight:700; font-size:var(--pj-fs-control); border-radius:var(--pj-radius-control); cursor:pointer; font-family:inherit;">Cancel·lar</button>
-                  <button onClick="{{ trip.confirmDeleteHandler }}" style="flex:1; min-height:44px; border:none; background:var(--pj-error); color:var(--pj-white); font-weight:700; font-size:var(--pj-fs-control); border-radius:var(--pj-radius-control); cursor:pointer; font-family:inherit;">Sí, eliminar</button>
+                  <button class="pj-btn-secondary" onClick="{{ trip.cancelDeleteHandler }}" style="flex:1;">Cancel·lar</button>
+                  <button class="pj-btn-danger pj-btn-danger--solid" onClick="{{ trip.confirmDeleteHandler }}" style="flex:1;">Sí, eliminar</button>
                 </div>
               </div>
             </sc-if>
@@ -1853,13 +1869,13 @@
                 </sc-for>
               </div>
               <label for="report-details" style="font-size:var(--pj-fs-body); font-weight:700; color:var(--pj-text-2); display:block; margin-bottom: 8px;">Detalls <span style="font-weight:600; color:var(--pj-text-placeholder);">(opcional)</span></label>
-              <textarea id="report-details" maxlength="1000" value="{{ reportDetails }}" onChange="{{ setReportDetails }}" placeholder="Explica breument què ha passat" style="width:100%; min-height:96px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); padding: 12px 16px; font-size:var(--pj-fs-body); font-weight:600; font-family:inherit; resize:vertical; box-sizing:border-box; margin-bottom: 16px;"></textarea>
+              <textarea class="pj-input" id="report-details" maxlength="1000" value="{{ reportDetails }}" onChange="{{ setReportDetails }}" placeholder="Explica breument què ha passat" style="width:100%; min-height:96px; padding:12px 16px; font-weight:600; resize:vertical; box-sizing:border-box; margin-bottom:16px;"></textarea>
               <div style="display:flex; gap: 8px; flex-wrap:wrap;">
                 <button type="button" onClick="{{ handleReportSubmit }}" disabled="{{ reportBusy }}" style="min-height:44px; padding:0 24px; border:none; border-radius:var(--pj-radius-control); background:var(--pj-primary); color:var(--pj-white); font-weight:700; font-size:var(--pj-fs-control); cursor:pointer; font-family:inherit;">
                   <sc-if value="{{ reportBusy }}">Un moment…</sc-if>
                   <sc-if value="{{ !reportBusy }}">Enviar report</sc-if>
                 </button>
-                <button type="button" onClick="{{ ppCancel }}" style="min-height:44px; padding:0 24px; border:1.5px solid var(--pj-border); border-radius:var(--pj-radius-control); background:var(--pj-white); color:var(--pj-text); font-weight:700; font-size:var(--pj-fs-control); cursor:pointer; font-family:inherit;">Cancel·lar</button>
+                <button class="pj-btn-secondary" type="button" onClick="{{ ppCancel }}" style="padding:0 24px;">Cancel·lar</button>
               </div>
             </div>
           </sc-if>
@@ -1869,11 +1885,11 @@
               <h2 style="font-size:var(--pj-fs-price); font-weight:800; margin: 0 0 8px;">Bloquejar {{ ppFirst }}?</h2>
               <p style="font-size:var(--pj-fs-control); font-weight:600; color:#4B4E58; margin: 0 0 16px; line-height:1.5;">Deixareu de veure els viatges de l'altra persona i no rebreu avisos entre vosaltres. No li direm que l'has bloquejat. Si ja teniu conversa a WhatsApp, bloqueja-la també allà.</p>
               <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                <button type="button" onClick="{{ handleBlock }}" disabled="{{ blockBusy }}" style="min-height:44px; padding:0 24px; border:1.5px solid var(--pj-error-border); border-radius:var(--pj-radius-control); background:var(--pj-error-bg); color:var(--pj-error); font-weight:700; font-size:var(--pj-fs-control); cursor:pointer; font-family:inherit;">
+                <button class="pj-btn-danger" type="button" onClick="{{ handleBlock }}" disabled="{{ blockBusy }}" style="padding:0 24px;">
                   <sc-if value="{{ blockBusy }}">Un moment…</sc-if>
                   <sc-if value="{{ !blockBusy }}">Bloquejar</sc-if>
                 </button>
-                <button type="button" onClick="{{ ppCancel }}" style="min-height:44px; padding:0 24px; border:1.5px solid var(--pj-border); border-radius:var(--pj-radius-control); background:var(--pj-white); color:var(--pj-text); font-weight:700; font-size:var(--pj-fs-control); cursor:pointer; font-family:inherit;">Cancel·lar</button>
+                <button class="pj-btn-secondary" type="button" onClick="{{ ppCancel }}" style="padding:0 24px;">Cancel·lar</button>
               </div>
             </div>
           </sc-if>
@@ -1883,8 +1899,8 @@
               <h2 style="font-size:var(--pj-fs-price); font-weight:800; margin: 0 0 8px;">Gràcies per avisar-nos</h2>
               <p style="font-size:var(--pj-fs-control); font-weight:600; color:#4B4E58; margin: 0 0 16px; line-height:1.5;">Ho revisarem al més aviat possible i, si cal, prendrem mesures. La persona reportada no sabrà qui ha fet el report.</p>
               <div style="display:flex; gap: 8px; flex-wrap:wrap;">
-                <button type="button" onClick="{{ ppAskBlock }}" style="min-height:44px; padding:0 24px; border:1.5px solid var(--pj-error-border); border-radius:var(--pj-radius-control); background:var(--pj-error-bg); color:var(--pj-error); font-weight:700; font-size:var(--pj-fs-control); cursor:pointer; font-family:inherit;">Bloquejar també {{ ppFirst }}</button>
-                <button type="button" onClick="{{ ppBack }}" style="min-height:44px; padding:0 24px; border:1.5px solid var(--pj-border); border-radius:var(--pj-radius-control); background:var(--pj-white); color:var(--pj-text); font-weight:700; font-size:var(--pj-fs-control); cursor:pointer; font-family:inherit;">Tornar als viatges</button>
+                <button class="pj-btn-danger" type="button" onClick="{{ ppAskBlock }}" style="padding:0 24px;">Bloquejar també {{ ppFirst }}</button>
+                <button class="pj-btn-secondary" type="button" onClick="{{ ppBack }}" style="padding:0 24px;">Tornar als viatges</button>
               </div>
             </div>
           </sc-if>
@@ -1914,15 +1930,15 @@
         <div style="display:flex; gap: 16px; margin-bottom: 16px;">
           <div style="flex:1;">
             <label for="profile-first-name" style="font-size:var(--pj-fs-body); font-weight:700; color:var(--pj-text-2); display:block; margin-bottom: 8px;">Nom</label>
-            <input id="profile-first-name" value="{{ profileForm.firstName }}" onChange="{{ setProfileFirstName }}" style="width:100%; height:48px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); padding: 0 16px; font-size:var(--pj-fs-body); font-family:inherit;"/>
+            <input class="pj-input" id="profile-first-name" value="{{ profileForm.firstName }}" onChange="{{ setProfileFirstName }}" style="width:100%;"/>
           </div>
           <div style="flex:1;">
             <label for="profile-last-name" style="font-size:var(--pj-fs-body); font-weight:700; color:var(--pj-text-2); display:block; margin-bottom: 8px;">Cognoms</label>
-            <input id="profile-last-name" value="{{ profileForm.lastName }}" onChange="{{ setProfileLastName }}" style="width:100%; height:48px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); padding: 0 16px; font-size:var(--pj-fs-body); font-family:inherit;"/>
+            <input class="pj-input" id="profile-last-name" value="{{ profileForm.lastName }}" onChange="{{ setProfileLastName }}" style="width:100%;"/>
           </div>
         </div>
         <label for="profile-phone" style="font-size:var(--pj-fs-body); font-weight:700; color:var(--pj-text-2); display:block; margin-bottom: 8px;">Telèfon mòbil (WhatsApp)</label>
-        <input id="profile-phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="profile-phone-help" value="{{ profileForm.phone }}" onChange="{{ setProfilePhone }}" style="width:100%; height:48px; border-radius:var(--pj-radius-control); border:1.5px solid var(--pj-border); padding: 0 16px; font-size:var(--pj-fs-body); font-family:inherit; margin-bottom: 8px;"/>
+        <input class="pj-input" id="profile-phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="profile-phone-help" value="{{ profileForm.phone }}" onChange="{{ setProfilePhone }}" style="width:100%; margin-bottom:8px;"/>
         <sc-if value="{{ profilePhoneError }}">
           <div role="alert" style="background:var(--pj-error-bg); color:var(--pj-error); font-size:var(--pj-fs-meta); font-weight:600; padding: 8px 16px; border-radius:var(--pj-radius-control); margin-bottom: 8px;">{{ profilePhoneError }}</div>
         </sc-if>
@@ -1959,7 +1975,7 @@
                 </span>
                 <span style="font-size:var(--pj-fs-body); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ b.name }}</span>
               </div>
-              <button type="button" onClick="{{ b.unblock }}" aria-label="{{ b.unblockLabel }}" style="min-height:44px; padding:0 24px; border:1.5px solid var(--pj-border); border-radius:var(--pj-radius-control); background:var(--pj-white); color:var(--pj-text); font-weight:700; font-size:var(--pj-fs-control); cursor:pointer; font-family:inherit; flex-shrink:0;">Desbloquejar</button>
+              <button class="pj-btn-secondary" type="button" onClick="{{ b.unblock }}" aria-label="{{ b.unblockLabel }}" style="padding:0 24px; flex-shrink:0;">Desbloquejar</button>
             </div>
           </sc-for>
         </div>
